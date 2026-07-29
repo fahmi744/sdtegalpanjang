@@ -61,6 +61,66 @@ export const defaultQuestionBank = [
     question: "Alat pernapasan pada manusia adalah...",
     options: ["Insang", "Paru-paru", "Trakea", "Kulit"],
     answerIndex: 1
+  },
+  {
+    id: 11,
+    question: "Berapa hasil dari 12 + 15?",
+    options: ["27", "26", "28", "25"],
+    answerIndex: 0
+  },
+  {
+    id: 12,
+    question: "Siapa penulis novel 'Laskar Pelangi'?",
+    options: ["Andrea Hirata", "Pramoedya Ananta Toer", "Tere Liye", "Dewi Lestari"],
+    answerIndex: 0
+  },
+  {
+    id: 13,
+    question: "Hewan mamalia yang dapat terbang adalah...",
+    options: ["Burung", "Kelelawar", "Kelinci", "Sapi"],
+    answerIndex: 1
+  },
+  {
+    id: 14,
+    question: "Ibukota Jepang adalah...",
+    options: ["Seoul", "Beijing", "Tokyo", "Bangkok"],
+    answerIndex: 2
+  },
+  {
+    id: 15,
+    question: "Air mendidih pada suhu sekitar... (derajat Celsius)",
+    options: ["50°C", "75°C", "100°C", "120°C"],
+    answerIndex: 2
+  },
+  {
+    id: 16,
+    question: "Simbol kimia untuk air adalah...",
+    options: ["CO2", "H2O", "O2", "NaCl"],
+    answerIndex: 1
+  },
+  {
+    id: 17,
+    question: "Berapa sisi pada segitiga?",
+    options: ["3", "4", "5", "6"],
+    answerIndex: 0
+  },
+  {
+    id: 18,
+    question: "Siapakah presiden pertama Republik Indonesia?",
+    options: ["Soekarno", "Soeharto", "Habibie", "Sukarno"],
+    answerIndex: 0
+  },
+  {
+    id: 19,
+    question: "Apa warna campuran merah dan biru?",
+    options: ["Hijau", "Ungu", "Kuning", "Oranye"],
+    answerIndex: 1
+  },
+  {
+    id: 20,
+    question: "Berapakah hasil 9 x 9?",
+    options: ["72", "81", "91", "99"],
+    answerIndex: 1
   }
 ];
 

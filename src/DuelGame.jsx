@@ -3,15 +3,15 @@ import { getQuestions } from './questions';
 
 const DURATION_SECONDS = 180; // 3 minutes
 
-export default function DuelGame({ onBack }) {
+export default function DuelGame({ onBack, initialQuestions = null }) {
   const [timeLeft, setTimeLeft] = useState(DURATION_SECONDS);
   const [isGameOver, setIsGameOver] = useState(false);
   
   const [redScore, setRedScore] = useState(0);
   const [blueScore, setBlueScore] = useState(0);
   
-  const [questionBank, setQuestionBank] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [questionBank, setQuestionBank] = useState(initialQuestions || []);
+  const [isLoading, setIsLoading] = useState(initialQuestions ? false : true);
 
   const [redQuestion, setRedQuestion] = useState(null);
   const [blueQuestion, setBlueQuestion] = useState(null);
@@ -22,6 +22,15 @@ export default function DuelGame({ onBack }) {
   };
 
   useEffect(() => {
+    // If questions were provided via props, use them immediately.
+    if (initialQuestions && initialQuestions.length > 0) {
+      setQuestionBank(initialQuestions);
+      setRedQuestion(getRandomQuestionFrom(initialQuestions));
+      setBlueQuestion(getRandomQuestionFrom(initialQuestions));
+      setIsLoading(false);
+      return
+    }
+
     const initQuestions = async () => {
       const bank = await getQuestions();
       setQuestionBank(bank);
@@ -29,8 +38,9 @@ export default function DuelGame({ onBack }) {
       setBlueQuestion(getRandomQuestionFrom(bank));
       setIsLoading(false);
     };
+
     initQuestions();
-  }, []);
+  }, [initialQuestions]);
   
   const [redStatus, setRedStatus] = useState(null); // 'success', 'error'
   const [blueStatus, setBlueStatus] = useState(null);
